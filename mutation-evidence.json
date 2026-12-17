@@ -1,0 +1,122 @@
+{
+  "recordedAt": "2026-12-17T12:53:49.739Z",
+  "baselineArtifactSha256": "d80d98b2c5d6850bd08c78a12becd66b9578752199c219cf312df22a2a5bd21c",
+  "mutants": [
+    {
+      "name": "decryption uses -y_i (inner-product sign)",
+      "file": "src/crypto/wee17.ts",
+      "owner": "agrees with the plain inner product on 12 random pairs",
+      "killed": true
+    },
+    {
+      "name": "decryption drops the last coordinate",
+      "file": "src/crypto/wee17.ts",
+      "owner": "agrees with the plain inner product on 12 random pairs",
+      "killed": true
+    },
+    {
+      "name": "residual second route drops r",
+      "file": "src/crypto/wee17.ts",
+      "owner": "the residual Dec/kem equals",
+      "killed": true
+    },
+    {
+      "name": "HVE randomiser fixed at 1 in the REAL mode",
+      "file": "src/encodings/encodings.ts",
+      "owner": "BROKEN MODE: without randomisers",
+      "killed": true
+    },
+    {
+      "name": "wildcard encodes as (1, 0) instead of (0, 0)",
+      "file": "src/encodings/encodings.ts",
+      "owner": "hidden-vector encryption with wildcards",
+      "killed": true
+    },
+    {
+      "name": "range/comparison endpoint moved (>= to >)",
+      "file": "src/encodings/encodings.ts",
+      "owner": "comparison over HVE",
+      "killed": true
+    },
+    {
+      "name": "anonymous-IBE record sign flipped",
+      "file": "src/encodings/encodings.ts",
+      "owner": "sign pinned",
+      "killed": true
+    },
+    {
+      "name": "binary search narrows past the answer",
+      "file": "src/leak/leak.ts",
+      "owner": "recovers the encrypted value from real decapsulations",
+      "killed": true
+    },
+    {
+      "name": "Challenge: range condition removed",
+      "file": "src/challenge/threshold-recovery.ts",
+      "owner": "out of range",
+      "killed": true
+    },
+    {
+      "name": "Challenge: exact-value condition removed",
+      "file": "src/challenge/threshold-recovery.ts",
+      "owner": "wrong value",
+      "killed": true
+    },
+    {
+      "name": "Challenge: consistency condition removed",
+      "file": "src/challenge/threshold-recovery.ts",
+      "owner": "inconsistent with an answer",
+      "killed": true
+    },
+    {
+      "name": "Challenge: token budget enlarged",
+      "file": "src/challenge/threshold-recovery.ts",
+      "owner": "pins the value range, the token budget",
+      "killed": true
+    },
+    {
+      "name": "Challenge: plaintext comparison substituted for decapsulation",
+      "file": "src/challenge/threshold-recovery.ts",
+      "owner": "answers \"x <= a\" for every a",
+      "killed": true
+    },
+    {
+      "name": "Challenge: two-byte answers accepted",
+      "file": "src/challenge/threshold-recovery.ts",
+      "owner": "rejects malformed results",
+      "killed": true
+    },
+    {
+      "name": "page: routing key asks about department 2",
+      "file": "src/main.ts",
+      "owner": "the routing key splits them",
+      "killed": true
+    },
+    {
+      "name": "page: comparison definition uses <",
+      "file": "src/main.ts",
+      "owner": "every kind, matches and non-matches",
+      "killed": true
+    },
+    {
+      "name": "page: real mode removes the randomisers",
+      "file": "src/main.ts",
+      "owner": "with them it is correctly refused",
+      "killed": true
+    },
+    {
+      "name": "page: decryption with a key from a different master key",
+      "file": "src/main.ts",
+      "owner": "the default vectors are orthogonal",
+      "killed": true
+    },
+    {
+      "name": "page: ciphertext size read from c alone",
+      "file": "src/costs.ts",
+      "owner": "comparison over 1..8",
+      "killed": true
+    }
+  ],
+  "restored": true,
+  "allKilled": true
+}

@@ -234,7 +234,9 @@ Stacks below 640 px.
 - Key vector `y = 0`: refuse KeyGen (it would match everything); explain why.
 - Dimension mismatch between key and ciphertext: refuse.
 - Range with `a > b`: refuse.
-- HVE pattern of all wildcards: allowed, but labelled "matches every record".
+- HVE pattern of all wildcards: refused. It encodes to the zero key vector, which the
+  previous rule refuses. *(A first revision said "allowed, but labelled"; that contradicted
+  the zero-vector rule, and the build caught it.)*
 - An exact-threshold `t` larger than the universe: refuse.
 - Any input change retires dependent verdicts, and says so.
 
