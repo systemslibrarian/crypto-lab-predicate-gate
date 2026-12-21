@@ -1,0 +1,212 @@
+{
+  "checkedUtc": "2026-12-21T15:21:06.055951+00:00",
+  "scope": "Existing construction-reading bibliography: DOI, author, title, year and edition metadata plus passive citation/interface checks. Existing scientific notes, cryptographic implementations and attack exercises not re-evaluated or changed.",
+  "sectionSelector": "#lecture-reading",
+  "displayOrder": [
+    "EP2006-0287",
+    "CL14930",
+    "EP2007-0404",
+    "EP2008-0536",
+    "EP2010-0543",
+    "EP2011-0410"
+  ],
+  "records": [
+    {
+      "doi": "10.1007/978-3-540-70936-7_29",
+      "crossrefDoi": "10.1007/978-3-540-70936-7_29",
+      "title": "Conjunctive, Subset, and Range Queries on Encrypted Data",
+      "crossrefTitle": [
+        "Conjunctive, Subset, and Range Queries on Encrypted Data"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Dan Boneh",
+        "Brent Waters"
+      ],
+      "year": 2007,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            null
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Theory of Cryptography",
+      "crossrefPages": "535-554",
+      "officialSource": "https://doi.org/10.1007/978-3-540-70936-7_29",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-540-70936-7_29",
+      "catalogId": "EP2006-0287",
+      "catalogRowAtCheck": 12072,
+      "sourcePaperId": "EP2006-0287",
+      "displayCitation": "Dan Boneh and Brent Waters, “Conjunctive, Subset, and Range Queries on Encrypted Data,” Lecture Notes in Computer Science, 2007, pp. 535–554",
+      "catalogTitleAtCheck": "Conjunctive, Subset, and Range Queries on Encrypted Data",
+      "editionNote": "Crossref has a null issued year; the selected conference year follows the publisher’s book/series header: 2007.",
+      "catalogEditionNote": "The existing catalog identity represents an ePrint record of this work. This DOI identifies the separately cited publisher edition; catalog-copy byte equivalence was not checked."
+    },
+    {
+      "doi": "10.1007/978-3-319-70500-2_8",
+      "crossrefDoi": "10.1007/978-3-319-70500-2_8",
+      "title": "Attribute-Hiding Predicate Encryption in Bilinear Groups, Revisited",
+      "crossrefTitle": [
+        "Attribute-Hiding Predicate Encryption in Bilinear Groups, Revisited"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Hoeteck Wee"
+      ],
+      "year": 2017,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "publisher": "Springer International Publishing",
+      "venue": "Theory of Cryptography",
+      "crossrefPages": "206-233",
+      "officialSource": "https://doi.org/10.1007/978-3-319-70500-2_8",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-319-70500-2_8",
+      "catalogId": "CL14930",
+      "catalogRowAtCheck": 39000,
+      "sourcePaperId": "CL14930",
+      "displayCitation": "Hoeteck Wee, “Attribute-Hiding Predicate Encryption in Bilinear Groups, Revisited,” Lecture Notes in Computer Science, 2017, pp. 206–233",
+      "catalogTitleAtCheck": "Attribute-Hiding Predicate Encryption in Bilinear Groups, Revisited"
+    },
+    {
+      "doi": "10.1007/978-3-540-78967-3_9",
+      "crossrefDoi": "10.1007/978-3-540-78967-3_9",
+      "title": "Predicate Encryption Supporting Disjunctions, Polynomial Equations, and Inner Products",
+      "crossrefTitle": [
+        "Predicate Encryption Supporting Disjunctions, Polynomial Equations, and Inner Products"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Jonathan Katz",
+        "Amit Sahai",
+        "Brent Waters"
+      ],
+      "year": 2008,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            null
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology – EUROCRYPT 2008",
+      "crossrefPages": "146-162",
+      "officialSource": "https://doi.org/10.1007/978-3-540-78967-3_9",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-540-78967-3_9",
+      "catalogId": "EP2007-0404",
+      "catalogRowAtCheck": 12603,
+      "sourcePaperId": "EP2007-0404",
+      "displayCitation": "Jonathan Katz, Amit Sahai and Brent Waters, “Predicate Encryption Supporting Disjunctions, Polynomial Equations, and Inner Products,” Lecture Notes in Computer Science, 2008, pp. 146–162",
+      "catalogTitleAtCheck": "Predicate Encryption Supporting Disjunctions, Polynomial Equations, and Inner Products",
+      "editionNote": "Crossref has a null issued year; the selected conference year follows the publisher’s book/series header: 2008.",
+      "catalogEditionNote": "The existing catalog identity represents an ePrint record of this work. This DOI identifies the separately cited publisher edition; catalog-copy byte equivalence was not checked."
+    },
+    {
+      "doi": "10.1007/978-3-642-00457-5_27",
+      "crossrefDoi": "10.1007/978-3-642-00457-5_27",
+      "title": "Predicate Privacy in Encryption Systems",
+      "crossrefTitle": [
+        "Predicate Privacy in Encryption Systems"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Emily Shen",
+        "Elaine Shi",
+        "Brent Waters"
+      ],
+      "year": 2009,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2009
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Theory of Cryptography",
+      "crossrefPages": "457-473",
+      "officialSource": "https://doi.org/10.1007/978-3-642-00457-5_27",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-642-00457-5_27",
+      "catalogId": "EP2008-0536",
+      "catalogRowAtCheck": 13130,
+      "sourcePaperId": "EP2008-0536",
+      "displayCitation": "Emily Shen, Elaine Shi and Brent Waters, “Predicate Privacy in Encryption Systems,” Lecture Notes in Computer Science, 2009, pp. 457–473",
+      "catalogTitleAtCheck": "Predicate Privacy in Encryption Systems",
+      "catalogEditionNote": "The existing catalog identity represents an ePrint record of this work. This DOI identifies the separately cited publisher edition; catalog-copy byte equivalence was not checked."
+    },
+    {
+      "doi": "10.1007/978-3-642-19571-6_16",
+      "crossrefDoi": "10.1007/978-3-642-19571-6_16",
+      "title": "Functional Encryption: Definitions and Challenges",
+      "crossrefTitle": [
+        "Functional Encryption: Definitions and Challenges"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Dan Boneh",
+        "Amit Sahai",
+        "Brent Waters"
+      ],
+      "year": 2011,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2011
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Theory of Cryptography",
+      "crossrefPages": "253-273",
+      "officialSource": "https://doi.org/10.1007/978-3-642-19571-6_16",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-642-19571-6_16",
+      "catalogId": "EP2010-0543",
+      "catalogRowAtCheck": 14171,
+      "sourcePaperId": "EP2010-0543",
+      "displayCitation": "Dan Boneh, Amit Sahai and Brent Waters, “Functional Encryption: Definitions and Challenges,” Lecture Notes in Computer Science, 2011, pp. 253–273",
+      "catalogTitleAtCheck": "Functional Encryption: Definitions and Challenges",
+      "catalogEditionNote": "The existing catalog identity represents an ePrint record of this work. This DOI identifies the separately cited publisher edition; catalog-copy byte equivalence was not checked."
+    },
+    {
+      "doi": "10.1007/978-3-642-25385-0_2",
+      "crossrefDoi": "10.1007/978-3-642-25385-0_2",
+      "title": "Functional Encryption for Inner Product Predicates from Learning with Errors",
+      "crossrefTitle": [
+        "Functional Encryption for Inner Product Predicates from Learning with Errors"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Shweta Agrawal",
+        "David Mandell Freeman",
+        "Vinod Vaikuntanathan"
+      ],
+      "year": 2011,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2011
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology – ASIACRYPT 2011",
+      "crossrefPages": "21-40",
+      "officialSource": "https://doi.org/10.1007/978-3-642-25385-0_2",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-642-25385-0_2",
+      "catalogId": "EP2011-0410",
+      "catalogRowAtCheck": 14617,
+      "sourcePaperId": "EP2011-0410",
+      "displayCitation": "Shweta Agrawal, David Mandell Freeman and Vinod Vaikuntanathan, “Functional Encryption for Inner Product Predicates from Learning with Errors,” Lecture Notes in Computer Science, 2011, pp. 21–40",
+      "catalogTitleAtCheck": "Functional Encryption for Inner Product Predicates from Learning with Errors",
+      "catalogEditionNote": "The existing catalog identity represents an ePrint record of this work. This DOI identifies the separately cited publisher edition; catalog-copy byte equivalence was not checked."
+    }
+  ],
+  "otherReferences": []
+}
