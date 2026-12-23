@@ -8,7 +8,6 @@ import {
 import starter from '../python/starters/recover.py?raw';
 import solution from '../python/solutions/binary_search.py?raw';
 import { CHALLENGE_BUDGET, CHALLENGE_VALUES, createThresholdChallenge } from './challenge/threshold-recovery';
-import { withReading } from './reading';
 
 export const PYTHON_STARTER = starter;
 export const PYTHON_SOLUTION = solution;
@@ -25,14 +24,25 @@ const exercise: StudentExercise<Uint8Array> = {
     explanation:
       `Recovery success is the fraction of fresh trials in which the returned value equals the encrypted one and agrees with every token answer. Returning a fixed value without asking succeeds with probability 1/${CHALLENGE_VALUES}.`,
   },
-  card: withReading('challenge', {
+  card: {
     construction:
       `A fresh value x from 1 to ${CHALLENGE_VALUES}, encoded in unary (Boneh–Waters §6), compiled to a 64-dimensional inner-product vector (KSW08 §5.2) and encrypted under a fresh Wee 2017 master key on BLS12-381.`,
     game:
       'Ask for comparison tokens. Each ask issues a real key for “x ≤ a” and decapsulates the trial’s ciphertext with it; the answer is whether the result equals the encapsulated value.',
     budget: `${CHALLENGE_BUDGET} counted asks and one free info call. Malformed asks are charged before validation and end the game.`,
     predict: `Binary search should win every trial within ${CHALLENGE_BUDGET} asks; a fixed guess should win about one trial in ${CHALLENGE_VALUES}.`,
-  }),
+    // The card's reading notes and links, as the shared withReadingNotes helper wrote them
+    // before the Further reading list moved to src/reading.json (both papers are listed
+    // there for the Challenge).
+    notes: [
+      'Read: Dan Boneh and Brent Waters, “Conjunctive, Subset, and Range Queries on Encrypted Data,” Lecture Notes in Computer Science, 2007, pp. 535–554. Section 6’s comparison tokens are what the oracle issues; each one answers a single authorised threshold question.',
+      'Read: Dan Boneh, Amit Sahai and Brent Waters, “Functional Encryption: Definitions and Challenges,” Lecture Notes in Computer Science, 2011, pp. 253–273. The definitions scope the result: recovering the value from authorised answers is the functionality working, not a security failure.',
+    ],
+    links: [
+      { href: 'https://doi.org/10.1007/978-3-540-70936-7_29', label: 'Boneh and Waters (2007), via its DOI' },
+      { href: 'https://doi.org/10.1007/978-3-642-19571-6_16', label: 'Boneh, Sahai and Waters (2011), via its DOI' },
+    ],
+  },
   starter: 'async function attack(_oracle) { return new Uint8Array([1]); }',
   python: {
     starter,

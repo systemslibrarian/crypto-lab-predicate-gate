@@ -71,8 +71,9 @@ for one page session; there is no backend.
    if it is in range, exact, and consistent with every answer given. Binary search wins every
    trial; a fixed guess wins 1 in 32.
 
-**Further reading** follows the exhibits: six works, each mapped to the exhibits it supports, with
-DOIs checked against Crossref on 2026-12-17.
+**Further reading** follows the exhibits: eight works, each labelled with the exhibits it supports.
+Six DOIs were checked against Crossref on 2026-12-17; the two attack papers added later were
+checked against OpenAlex on 2026-12-23.
 
 ## When to Use It
 
@@ -139,13 +140,34 @@ npm run test:python
 cd python && python3 run_game.py solutions/binary_search.py
 ```
 
+## Further Reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **What the server sees, Every query is an inner product, Costs, Challenge.** Dan Boneh and Brent Waters, “Conjunctive, Subset, and Range Queries on Encrypted Data,” Lecture Notes in Computer Science, 2007, pp. 535–554. [doi:10.1007/978-3-540-70936-7_29](https://doi.org/10.1007/978-3-540-70936-7_29). What the server sees: The introduction’s mail-gateway and payment-gateway examples are the setting: a server tests a predicate on encrypted data without the full key. Every query is an inner product: Section 6 builds comparison and range queries from hidden-vector encryption with a unary encoding; compare equations (4) and (5) with Section 3.1. Costs: Section 3 gives the brute-force construction with one ciphertext per predicate; Section 6 gives the hidden-vector cost the page measures against it. Challenge: Section 6’s comparison tokens are what the oracle issues; each one answers a single authorised threshold question.
+- **The inner-product test, What this is not.** Hoeteck Wee, “Attribute-Hiding Predicate Encryption in Bilinear Groups, Revisited,” Lecture Notes in Computer Science, 2017, pp. 206–233. [doi:10.1007/978-3-319-70500-2_8](https://doi.org/10.1007/978-3-319-70500-2_8). The inner-product test: Section 5.1 gives the inner-product scheme run here and the decryption identity whose leftover term vanishes exactly when the inner product is zero. What this is not: Sections 5.3 to 5.5 hold the formal theorem for the general scheme; Section 5.1 is the warm-up sketch for the inner-product case.
+- **Every query is an inner product, Break the randomisers.** Jonathan Katz, Amit Sahai and Brent Waters, “Predicate Encryption Supporting Disjunctions, Polynomial Equations, and Inner Products,” Lecture Notes in Computer Science, 2008, pp. 146–162. [doi:10.1007/978-3-540-78967-3_9](https://doi.org/10.1007/978-3-540-78967-3_9). Every query is an inner product: Section 5 compiles anonymous IBE, hidden-vector encryption, polynomials, disjunctions, conjunctions and exact thresholds into inner-product tests. Break the randomisers: Section 5.2 multiplies each position by a fresh random value and states the correctness condition that makes cancellation negligible.
+- **One bit at a time.** Emily Shen, Elaine Shi and Brent Waters, “Predicate Privacy in Encryption Systems,” Lecture Notes in Computer Science, 2009, pp. 457–473. [doi:10.1007/978-3-642-00457-5_27](https://doi.org/10.1007/978-3-642-00457-5_27). One bit at a time: The introduction explains why a public-key token cannot hide its own predicate: anyone can encrypt chosen plaintexts and test them.
+- **One bit at a time — key testing by encryption.** Dan Boneh, Ananth Raghunathan and Gil Segev, “Function-Private Identity-Based Encryption: Hiding the Function in Functional Encryption,” Lecture Notes in Computer Science, 2013, pp. 461–478. [doi:10.1007/978-3-642-40084-1_26](https://doi.org/10.1007/978-3-642-40084-1_26). Shows that a decryption key always gives something away about its identity, because anyone can test whether it decrypts ciphertexts encrypted for identities of their choosing, so key privacy can only be asked for when the key’s question is hard to guess; Exhibit 5’s token probe runs this test on a comparison token whose threshold has only 16 possible values.
+- **One bit at a time, Challenge.** Dan Boneh, Amit Sahai and Brent Waters, “Functional Encryption: Definitions and Challenges,” Lecture Notes in Computer Science, 2011, pp. 253–273. [doi:10.1007/978-3-642-19571-6_16](https://doi.org/10.1007/978-3-642-19571-6_16). One bit at a time: The definitions make the released function the measure of what is authorised, which is why collected answers are disclosure rather than a break. Challenge: The definitions scope the result: recovering the value from authorised answers is the functionality working, not a security failure.
+- **One bit at a time, Challenge — reconstruction from range answers.** Georgios Kellaris, George Kollios, Kobbi Nissim and Adam O’Neill, “Generic Attacks on Secure Outsourced Databases,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 1329–1340. [doi:10.1145/2976749.2978386](https://doi.org/10.1145/2976749.2978386). Shows that a server which sees only which encrypted records each range query matches, as a gateway holding range tokens does, can reconstruct every record’s value without knowing the queries, after about N⁴ queries from a known distribution over N possible values; Exhibit 5 and the Challenge need only ⌈log₂ N⌉ answers because the asker chooses each threshold.
+- **What this is not.** Shweta Agrawal, David Mandell Freeman and Vinod Vaikuntanathan, “Functional Encryption for Inner Product Predicates from Learning with Errors,” Lecture Notes in Computer Science, 2011, pp. 21–40. [doi:10.1007/978-3-642-25385-0_2](https://doi.org/10.1007/978-3-642-25385-0_2). What this is not: A lattice-based inner-product predicate scheme, the post-quantum route this pairing-based lab does not take.
+
+<!-- END GENERATED FURTHER READING -->
+
 ## Related Demos
 
-- [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) — ciphertext-policy ABE (FAME), where attributes travel in the clear.
-- [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/) — inner-product functional encryption: a key releases `⟨x, y⟩` itself.
-- [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) — searchable encryption, including public-key keyword search (PEKS), the setting Boneh and Waters extend.
-- [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/) — pairing-based identity-based encryption (BasicIdent and HIBE).
-- [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) — lattice ABE for circuits.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/)
+- [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/)
+- [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/)
+- [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/)
+- [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 

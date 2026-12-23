@@ -472,7 +472,7 @@ export async function boot(page: Page): Promise<void> {
   await expect(page.locator('#ex-randomisers #br-broken')).not.toBeChecked();
   await expect(page.locator('#cq-kind')).toHaveValue('hve');
   await expect(page.locator('#student-code')).toBeVisible();
-  await expect(page.locator('#lecture-reading li')).toHaveCount(6);
+  await expect(page.locator('#further-reading li')).toHaveCount(8);
   await expect(page.locator('details.disclose[open]')).toHaveCount(0);
 
   await settle(page);

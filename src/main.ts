@@ -52,7 +52,6 @@ import { binarySearch, comparisonOracle, recoverThreshold, searchBudget } from '
 import { familySize, measureCosts, type CostFamily } from './costs';
 import { byId, errorNote, esc, kv, ms, parseInt10, retiredNote, verdict } from './ui/dom';
 import { mountPredicateChallenge } from './student-challenge';
-import { readingSectionMarkup } from './reading';
 
 const rng = secureRandom;
 
@@ -824,9 +823,6 @@ function mount(): void {
   wireRetirement('randomisers', 'The pattern, the record or the mode');
   wireRetirement('costs', 'The family or n', 'Measure');
 
-  // Reading first: it is static, and it must not depend on the Challenge
-  // runtime mounting cleanly.
-  byId('lecture-reading').innerHTML = readingSectionMarkup();
   mountPredicateChallenge(byId('challenge'));
 }
 

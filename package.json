@@ -6,7 +6,7 @@
   "description": "Attribute-hiding inner-product predicate encryption (Wee 2017, k = 1) on BLS12-381, with the KSW08 and Boneh-Waters query encodings.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run reading:check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -15,7 +15,9 @@
     "test:e2e:all": "playwright test",
     "test:mutations": "node scripts/mutations.mjs",
     "test:python": "cd python && python3 -m unittest discover -s tests",
-    "fixtures:update": "UPDATE_FIXTURES=1 vitest run src/fixtures.test.ts"
+    "fixtures:update": "UPDATE_FIXTURES=1 vitest run src/fixtures.test.ts",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -1,13 +1,15 @@
 {
   "checkedUtc": "2026-12-21T15:21:06.055951+00:00",
   "scope": "Existing construction-reading bibliography: DOI, author, title, year and edition metadata plus passive citation/interface checks. Existing scientific notes, cryptographic implementations and attack exercises not re-evaluated or changed.",
-  "sectionSelector": "#lecture-reading",
+  "sectionSelector": "#further-reading",
   "displayOrder": [
     "EP2006-0287",
     "CL14930",
     "EP2007-0404",
     "EP2008-0536",
+    "EP2013-0283",
     "EP2010-0543",
+    "CL24709",
     "EP2011-0410"
   ],
   "records": [
@@ -142,6 +144,26 @@
       "catalogEditionNote": "The existing catalog identity represents an ePrint record of this work. This DOI identifies the separately cited publisher edition; catalog-copy byte equivalence was not checked."
     },
     {
+      "doi": "10.1007/978-3-642-40084-1_26",
+      "title": "Function-Private Identity-Based Encryption: Hiding the Function in Functional Encryption",
+      "authors": [
+        "Dan Boneh",
+        "Ananth Raghunathan",
+        "Gil Segev"
+      ],
+      "year": 2013,
+      "publisher": "Springer Science+Business Media",
+      "venue": "Advances in Cryptology – CRYPTO 2013",
+      "pages": "461-478",
+      "officialSource": "https://doi.org/10.1007/978-3-642-40084-1_26",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-40084-1_26",
+      "catalogId": "EP2013-0283",
+      "displayCitation": "Dan Boneh, Ananth Raghunathan and Gil Segev, “Function-Private Identity-Based Encryption: Hiding the Function in Functional Encryption,” Lecture Notes in Computer Science, 2013, pp. 461–478",
+      "catalogTitleAtCheck": "Function-Private Identity-Based Encryption: Hiding the Function in Functional Encryption",
+      "checkedUtc": "2026-12-23",
+      "abstractNote": "The DOI record in OpenAlex has no abstract; the note was checked against the abstract of the same paper's IACR ePrint 2013/283 record in OpenAlex (same title and authors)."
+    },
+    {
       "doi": "10.1007/978-3-642-19571-6_16",
       "crossrefDoi": "10.1007/978-3-642-19571-6_16",
       "title": "Functional Encryption: Definitions and Challenges",
@@ -173,6 +195,27 @@
       "displayCitation": "Dan Boneh, Amit Sahai and Brent Waters, “Functional Encryption: Definitions and Challenges,” Lecture Notes in Computer Science, 2011, pp. 253–273",
       "catalogTitleAtCheck": "Functional Encryption: Definitions and Challenges",
       "catalogEditionNote": "The existing catalog identity represents an ePrint record of this work. This DOI identifies the separately cited publisher edition; catalog-copy byte equivalence was not checked."
+    },
+    {
+      "doi": "10.1145/2976749.2978386",
+      "title": "Generic Attacks on Secure Outsourced Databases",
+      "authors": [
+        "Georgios Kellaris",
+        "George Kollios",
+        "Kobbi Nissim",
+        "Adam O’Neill"
+      ],
+      "year": 2016,
+      "publisher": "Association for Computing Machinery",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2016)",
+      "pages": "1329-1340",
+      "officialSource": "https://doi.org/10.1145/2976749.2978386",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2976749.2978386",
+      "catalogId": "CL24709",
+      "displayCitation": "Georgios Kellaris, George Kollios, Kobbi Nissim and Adam O’Neill, “Generic Attacks on Secure Outsourced Databases,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 1329–1340",
+      "catalogTitleAtCheck": "Generic Attacks on Secure Outsourced Databases",
+      "checkedUtc": "2026-12-23",
+      "editionNote": "The catalog row has no year; OpenAlex gives 2016 (published 2016-10-24), the CCS 2016 proceedings the catalog venue names."
     },
     {
       "doi": "10.1007/978-3-642-25385-0_2",

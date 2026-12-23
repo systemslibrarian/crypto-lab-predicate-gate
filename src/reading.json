@@ -1,0 +1,66 @@
+[
+  {
+    "label": "What the server sees, Every query is an inner product, Costs, Challenge",
+    "citation": "Dan Boneh and Brent Waters, “Conjunctive, Subset, and Range Queries on Encrypted Data,” Lecture Notes in Computer Science, 2007, pp. 535–554.",
+    "doi": "10.1007/978-3-540-70936-7_29",
+    "catalogId": "EP2006-0287",
+    "checkedUtc": "2026-12-17",
+    "note": "What the server sees: The introduction’s mail-gateway and payment-gateway examples are the setting: a server tests a predicate on encrypted data without the full key. Every query is an inner product: Section 6 builds comparison and range queries from hidden-vector encryption with a unary encoding; compare equations (4) and (5) with Section 3.1. Costs: Section 3 gives the brute-force construction with one ciphertext per predicate; Section 6 gives the hidden-vector cost the page measures against it. Challenge: Section 6’s comparison tokens are what the oracle issues; each one answers a single authorised threshold question."
+  },
+  {
+    "label": "The inner-product test, What this is not",
+    "citation": "Hoeteck Wee, “Attribute-Hiding Predicate Encryption in Bilinear Groups, Revisited,” Lecture Notes in Computer Science, 2017, pp. 206–233.",
+    "doi": "10.1007/978-3-319-70500-2_8",
+    "catalogId": "CL14930",
+    "checkedUtc": "2026-12-17",
+    "note": "The inner-product test: Section 5.1 gives the inner-product scheme run here and the decryption identity whose leftover term vanishes exactly when the inner product is zero. What this is not: Sections 5.3 to 5.5 hold the formal theorem for the general scheme; Section 5.1 is the warm-up sketch for the inner-product case."
+  },
+  {
+    "label": "Every query is an inner product, Break the randomisers",
+    "citation": "Jonathan Katz, Amit Sahai and Brent Waters, “Predicate Encryption Supporting Disjunctions, Polynomial Equations, and Inner Products,” Lecture Notes in Computer Science, 2008, pp. 146–162.",
+    "doi": "10.1007/978-3-540-78967-3_9",
+    "catalogId": "EP2007-0404",
+    "checkedUtc": "2026-12-17",
+    "note": "Every query is an inner product: Section 5 compiles anonymous IBE, hidden-vector encryption, polynomials, disjunctions, conjunctions and exact thresholds into inner-product tests. Break the randomisers: Section 5.2 multiplies each position by a fresh random value and states the correctness condition that makes cancellation negligible."
+  },
+  {
+    "label": "One bit at a time",
+    "citation": "Emily Shen, Elaine Shi and Brent Waters, “Predicate Privacy in Encryption Systems,” Lecture Notes in Computer Science, 2009, pp. 457–473.",
+    "doi": "10.1007/978-3-642-00457-5_27",
+    "catalogId": "EP2008-0536",
+    "checkedUtc": "2026-12-17",
+    "note": "One bit at a time: The introduction explains why a public-key token cannot hide its own predicate: anyone can encrypt chosen plaintexts and test them."
+  },
+  {
+    "label": "One bit at a time — key testing by encryption",
+    "citation": "Dan Boneh, Ananth Raghunathan and Gil Segev, “Function-Private Identity-Based Encryption: Hiding the Function in Functional Encryption,” Lecture Notes in Computer Science, 2013, pp. 461–478.",
+    "doi": "10.1007/978-3-642-40084-1_26",
+    "catalogId": "EP2013-0283",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that a decryption key always gives something away about its identity, because anyone can test whether it decrypts ciphertexts encrypted for identities of their choosing, so key privacy can only be asked for when the key’s question is hard to guess; Exhibit 5’s token probe runs this test on a comparison token whose threshold has only 16 possible values."
+  },
+  {
+    "label": "One bit at a time, Challenge",
+    "citation": "Dan Boneh, Amit Sahai and Brent Waters, “Functional Encryption: Definitions and Challenges,” Lecture Notes in Computer Science, 2011, pp. 253–273.",
+    "doi": "10.1007/978-3-642-19571-6_16",
+    "catalogId": "EP2010-0543",
+    "checkedUtc": "2026-12-17",
+    "note": "One bit at a time: The definitions make the released function the measure of what is authorised, which is why collected answers are disclosure rather than a break. Challenge: The definitions scope the result: recovering the value from authorised answers is the functionality working, not a security failure."
+  },
+  {
+    "label": "One bit at a time, Challenge — reconstruction from range answers",
+    "citation": "Georgios Kellaris, George Kollios, Kobbi Nissim and Adam O’Neill, “Generic Attacks on Secure Outsourced Databases,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 1329–1340.",
+    "doi": "10.1145/2976749.2978386",
+    "catalogId": "CL24709",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that a server which sees only which encrypted records each range query matches, as a gateway holding range tokens does, can reconstruct every record’s value without knowing the queries, after about N⁴ queries from a known distribution over N possible values; Exhibit 5 and the Challenge need only ⌈log₂ N⌉ answers because the asker chooses each threshold."
+  },
+  {
+    "label": "What this is not",
+    "citation": "Shweta Agrawal, David Mandell Freeman and Vinod Vaikuntanathan, “Functional Encryption for Inner Product Predicates from Learning with Errors,” Lecture Notes in Computer Science, 2011, pp. 21–40.",
+    "doi": "10.1007/978-3-642-25385-0_2",
+    "catalogId": "EP2011-0410",
+    "checkedUtc": "2026-12-17",
+    "note": "What this is not: A lattice-based inner-product predicate scheme, the post-quantum route this pairing-based lab does not take."
+  }
+]
