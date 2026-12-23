@@ -180,24 +180,57 @@ body {
   font-weight: 700;
 }
 
-/* ---------- table of contents ---------- */
+/* ---------- exhibit strip (the shared jump menu) ----------
+ * --strip-line is the cell boundary: --control-border, which clears 3:1 on
+ * every surface (see e2e/nontext-baseline.ts). Each cell draws its own top and
+ * left line; the list draws the right and bottom edge. The #app prefix keeps
+ * this lab's underlined #app a rule from restyling the cells. */
 
-.toc {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background-color: var(--surface);
-  padding: 0.6rem 1rem;
-  margin: 0 0 1.25rem;
-}
-
-.toc ol {
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
   margin: 0;
-  padding-left: 1.4rem;
-  columns: 2 16rem;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-
-.toc li {
-  margin: 0.15rem 0;
+.exhibit-strip > ol > li { display: flex; }
+#app .exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent-live) 8%, var(--surface)); color: var(--text); }
+#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-live); outline-offset: -2px; }
+#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent-live); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* ---------- exhibits ---------- */
@@ -544,6 +577,12 @@ details.disclose > summary {
   border-radius: var(--radius);
 }
 
+/* A strip link lands the Challenge just under the sticky top bar, like the
+   exhibits: 4.5rem clears the bar, plus the shell's 1rem padding above #challenge. */
+#challenge {
+  scroll-margin-top: 5.5rem;
+}
+
 /* ---------- the end of the page: Further reading, Related demos, verse ----------
  * The shared standard. All three sit inside #app, after <main>, so they share
  * its column. #app carries this lab's link, heading and paragraph rules; the
@@ -592,6 +631,13 @@ details.disclose > summary {
   .cl-hero {
     flex-direction: column;
     gap: 0.5rem;
+  }
+
+  /* As in the shared hero (Hidden Bit): in a column, a 22rem flex-basis is a
+     height, and left a blank band under the description on a phone. */
+  .cl-hero-main {
+    min-width: 0;
+    flex-basis: auto;
   }
 
   .cl-hero-why {

@@ -52,6 +52,7 @@ import { binarySearch, comparisonOracle, recoverThreshold, searchBudget } from '
 import { familySize, measureCosts, type CostFamily } from './costs';
 import { byId, errorNote, esc, kv, ms, parseInt10, retiredNote, verdict } from './ui/dom';
 import { mountPredicateChallenge } from './student-challenge';
+import { mountExhibitStrip } from './ui/exhibit-strip';
 
 const rng = secureRandom;
 
@@ -823,6 +824,8 @@ function mount(): void {
   wireRetirement('randomisers', 'The pattern, the record or the mode');
   wireRetirement('costs', 'The family or n', 'Measure');
 
+  // The strip first: it must not depend on the Challenge runtime mounting cleanly.
+  mountExhibitStrip();
   mountPredicateChallenge(byId('challenge'));
 }
 
