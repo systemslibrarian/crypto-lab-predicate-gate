@@ -574,7 +574,14 @@ details.disclose > summary {
 
 #challenge.student-workspace {
   --student-accent-ink: var(--ink-on-fill);
+  --student-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   border-radius: var(--radius);
+}
+
+/* Code fonts draw <= and -> as one sign that a beginner cannot type. */
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) {
+  font-variant-ligatures: none;
 }
 
 /* A strip link lands the Challenge just under the sticky top bar, like the

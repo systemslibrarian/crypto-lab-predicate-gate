@@ -69,7 +69,9 @@ for one page session; there is no backend.
    from 1 to 32 under a fresh master key; `oracle.ask(a)` issues a real comparison key for
    `x ≤ a` and decapsulates the trial's ciphertext with it; there are 5 asks. A return wins only
    if it is in range, exact, and consistent with every answer given. Binary search wins every
-   trial; a fixed guess wins 1 in 32.
+   trial; a fixed guess wins 1 in 32. The first broken rule (a sixth ask, a wrong argument, a
+   wrong return type, more than 4 seconds) ends the batch as an error, never as a loss. A
+   take-home Python kit plays the same game, without the encryption, on the student's computer.
 
 **Further reading** follows the exhibits: eight works, each labelled with the exhibits it supports.
 Six DOIs were checked against Crossref on 2026-12-17; the two attack papers added later were
@@ -133,7 +135,7 @@ npm ci
 npm run dev
 ```
 
-Python kit for the Challenge (no third-party packages):
+Python kit for the Challenge (Python 3.10 or newer, no third-party packages):
 
 ```bash
 npm run test:python
@@ -185,7 +187,8 @@ npm run test:mutations   # every verdict-owning condition mutated; each must be 
   the zero-vector and dimension refusals; hand-written truth tables for every encoding, including
   wildcards, OR roots, threshold boundaries `t − 1, t, t + 1` and range endpoints; the broken-mode
   false match; binary-search recovery and token probing; measured costs; the Challenge oracle,
-  checker and budgets.
+  checker, budgets, explanations and fresh randomness. `python/fixtures/decisions.json` holds 30
+  short Challenge games that both these tests and the Python kit's tests play.
 - **KATs (`src/crypto/kat.test.ts`):** the BLS12-381 subgroup order and compressed G1/G2 generator
   encodings, bilinearity and non-degeneracy; RFC 5869 Appendix A (HKDF-SHA-256); Wycheproof
   AES-256-GCM vectors from C2SP/wycheproof at commit `cb2308fa`. Nothing in the scheme hashes to
@@ -197,10 +200,11 @@ npm run test:mutations   # every verdict-owning condition mutated; each must be 
 - **Claims suite (`e2e/claims.spec.ts`):** reads the inputs back off the page and computes every
   expected answer in the test, from each query's definition; covers every fail-closed path,
   retirement, the no-op guard and the negative claims.
-- **Mutations (`scripts/mutations.mjs`):** 19 mutants, among them the inner-product sign and a
+- **Mutations (`scripts/mutations.mjs`):** 26 mutants, among them the inner-product sign and a
   coordinate in decryption, the real-mode randomiser, the wildcard encoding, the range endpoint,
-  the binary search, and every Challenge condition. All are killed by their named owning test; the
-  last full run is recorded in `mutation-evidence.json`.
+  the binary search, and every Challenge condition. Each must be killed by its named owning test.
+  The 21 unit-level ones run before every deploy; `mutation-evidence.json` records the last full
+  run, from before the seven newest Challenge mutants were added.
 - **Accessibility gate (`e2e/a11y.spec.ts`):** axe-core WCAG A/AA plus measured text contrast,
   non-text contrast, control names, keyboard reachability of scrollers, invisible focus targets
   and reflow, in every driven state at desktop width and 380px.

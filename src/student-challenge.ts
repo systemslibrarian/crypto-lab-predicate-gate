@@ -12,25 +12,25 @@ import { CHALLENGE_BUDGET, CHALLENGE_VALUES, createThresholdChallenge } from './
 export const PYTHON_STARTER = starter;
 export const PYTHON_SOLUTION = solution;
 
-const exercise: StudentExercise<Uint8Array> = {
+export const predicateExercise: StudentExercise<Uint8Array> = {
   id: 'predicate-gate-threshold-recovery',
   label: 'Recover the hidden value',
-  description: `Use at most ${CHALLENGE_BUDGET} authorised comparison tokens to recover a value from 1 to ${CHALLENGE_VALUES} that only exists as a ciphertext.`,
-  inputHint: 'Return exactly one byte holding the recovered value.',
+  description: `The lab encrypts a hidden value x, a whole number from 1 to ${CHALLENGE_VALUES}. You may ask at most ${CHALLENGE_BUDGET} questions of the form “is x ≤ a?”. Find x.`,
+  inputHint: 'Return one byte that holds x, for example bytes([7]) if x is 7.',
   apiHint:
-    'def recover(oracle) calls info() once; ask(a) takes an integer threshold from 1 through 32 and returns True exactly when the hidden value x satisfies x <= a.',
+    `oracle.ask(a) takes a whole number a from 1 to ${CHALLENGE_VALUES} and returns True if x ≤ a, or False if x > a. oracle.info() is optional (once) and returns the rules as a dict.`,
   metric: {
     kind: 'recovery',
     explanation:
-      `Recovery success is the fraction of fresh trials in which the returned value equals the encrypted one and agrees with every token answer. Returning a fixed value without asking succeeds with probability 1/${CHALLENGE_VALUES}.`,
+      `Success rate: the share of games in which your program returned x. Every game has a new x, and each value from 1 to ${CHALLENGE_VALUES} is equally likely. A program that ignores the answers wins with probability 1/${CHALLENGE_VALUES}, about 3 games in 100.`,
   },
   card: {
     construction:
-      `A fresh value x from 1 to ${CHALLENGE_VALUES}, encoded in unary (Boneh–Waters §6), compiled to a 64-dimensional inner-product vector (KSW08 §5.2) and encrypted under a fresh Wee 2017 master key on BLS12-381.`,
+      `The value x is written as ${CHALLENGE_VALUES} bits: bit number a is 1 if x ≤ a, and 0 if not. As in Exhibit 3, these bits become a vector of ${2 * CHALLENGE_VALUES} numbers, and the vector is encrypted with this lab’s real Wee 2017 scheme on the curve BLS12-381. Every game makes a new master key.`,
     game:
-      'Ask for comparison tokens. Each ask issues a real key for “x ≤ a” and decapsulates the trial’s ciphertext with it; the answer is whether the result equals the encapsulated value.',
-    budget: `${CHALLENGE_BUDGET} counted asks and one free info call. Malformed asks are charged before validation and end the game.`,
-    predict: `Binary search should win every trial within ${CHALLENGE_BUDGET} asks; a fixed guess should win about one trial in ${CHALLENGE_VALUES}.`,
+      'For each oracle.ask(a), the lab makes a real key for the question “is x ≤ a?” (a comparison token) and tries it on the ciphertext. The key works only if x ≤ a, so you get True or False. You never get x, the ciphertext or a key.',
+    budget: `${CHALLENGE_BUDGET} calls to oracle.ask. One call too many, or a wrong argument, ends the game as an error. oracle.info() is free, once per game.`,
+    predict: 'How many different results can five yes/no answers have? Is that enough to tell 32 values apart? What would happen with only four answers?',
     // The card's reading notes and links, as the shared withReadingNotes helper wrote them
     // before the Further reading list moved to src/reading.json (both papers are listed
     // there for the Challenge).
@@ -46,15 +46,15 @@ const exercise: StudentExercise<Uint8Array> = {
   starter: 'async function attack(_oracle) { return new Uint8Array([1]); }',
   python: {
     starter,
-    apiHint: 'def recover(oracle) -> bytes returns exactly one byte: the recovered value.',
+    apiHint: `recover(oracle) calls oracle.ask(a) at most ${CHALLENGE_BUDGET} times (a from 1 to ${CHALLENGE_VALUES}; True means x ≤ a) and returns x as one byte, bytes([x]).`,
   },
   worked: {
     source: 'async function attack(_oracle) { return new Uint8Array([1]); }',
     pythonSource: solution,
-    title: 'Halve the interval with every token',
-    prediction: `Exact recovery on every fresh trial within ${CHALLENGE_BUDGET} asks.`,
+    title: 'Halve the possible values with every ask',
+    prediction: `Wins every game, with ${CHALLENGE_BUDGET} asks.`,
     explanation:
-      'Each authorised answer halves the set of values still possible, so ⌈log₂ 32⌉ = 5 answers leave one value. The scheme hid x from everyone without a token; the tokens were issued, and together they say exactly what x is.',
+      'Each ask is at the middle of the values that are still possible, so either answer removes half of them: 32, 16, 8, 4, 2, 1. After five answers one value is left, and it is x. This does not break the scheme. The scheme hides x from everyone who has no key, but each key that the lab issues tells one yes/no answer about x, and five well-chosen answers together tell all of it.',
   },
   createGame: () => createThresholdChallenge(),
 };
@@ -62,31 +62,31 @@ const exercise: StudentExercise<Uint8Array> = {
 export function mountPredicateChallenge(panel: HTMLElement): StudentWorkspace {
   panel.classList.add('student-workspace');
   return mountStudentWorkspace(panel, {
-    exercises: [exercise],
+    exercises: [predicateExercise],
     kind: 'Recover',
     level: 'Advanced',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
-    goal: `Recover a hidden value from 1 to ${CHALLENGE_VALUES} with at most ${CHALLENGE_BUDGET} authorised comparison tokens.`,
+    goal: `Find a hidden value x from 1 to ${CHALLENGE_VALUES} with at most ${CHALLENGE_BUDGET} questions of the form “is x ≤ a?”.`,
     intro:
-      'Predicate encryption tells a token holder one bit per token and nothing else. Your program chooses which thresholds to ask about. The lab encrypts a fresh value for every trial, answers each ask with a real key and a real decapsulation, and checks whether your answer is the value it encrypted.',
+      `In this game x is encrypted, and the only help you get is yes or no: does a key for the question “is x ≤ a?” work on the ciphertext? One answer says little about x. Exhibit 5 showed what several answers say together. There the page chose the questions, for a value from 1 to 16. Here your program chooses them, for a value from 1 to ${CHALLENGE_VALUES}.`,
     rules:
-      `Each trial uses a fresh master key, a fresh value and a fresh ciphertext. Call info() at most once and ask() at most ${CHALLENGE_BUDGET} times with an integer from 1 through ${CHALLENGE_VALUES}, then return one byte. The checker requires the exact value and agreement with every answer you were given. Malformed calls, wrong return types, exceptions and timeouts fail closed.`,
+      `Every game has a new master key, a new value x and a new ciphertext. Your program may call oracle.ask(a) at most ${CHALLENGE_BUDGET} times, with a whole number a from 1 to ${CHALLENGE_VALUES}, and oracle.info() at most once. It must return one byte. You win when that byte is x. A wrong argument, one call too many, a wrong return type, an error or a game longer than 4 seconds stops the batch, and it never counts as a win.`,
     runtimeHint:
-      'Every trial receives a fresh Python namespace and fresh scheme state. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
+      'Every game runs your program again from the start, with a new key and a new x. Python runs in a separate worker on this page; a game that takes longer than 4 seconds is stopped, and the next Run starts clean.',
     traceHint:
-      'The transcript lists only the thresholds you asked about and the answers. It never prints the hidden value before scoring.',
+      'Your calls in the last game and the answers they returned. The hidden value itself is not shown.',
     languages: ['python'],
     classroom: {
       title: 'A classroom experiment',
       steps: [
-        'Ask about the middle of the range and note what one answer rules out.',
-        'Repeat on the half that is still possible.',
-        'Return the single value left after five answers.',
-        'Explain why recovering the value is authorised disclosure and not a break of the scheme.',
+        `On paper, choose one question “is x ≤ a?” for a value x from 1 to ${CHALLENGE_VALUES}. How many values are left after a yes, and how many after a no?`,
+        'Run the starter and read what it prints. How many values are still possible after its one ask?',
+        'Write your own program and run 20 games. Then allow it one ask less and run it again. What changes?',
+        'Explain why finding x in this game does not break the encryption scheme.',
       ],
       handIn:
-        'Submit your Python program, the run identifier and the success count, plus one sentence on why five yes/no answers determine a value from 1 to 32.',
+        `Your program, your wins out of 20 games, and two or three sentences that explain how many yes/no answers are needed to find a value from 1 to ${CHALLENGE_VALUES}.`,
     },
     defaultTrials: 10,
     maxTrials: 20,

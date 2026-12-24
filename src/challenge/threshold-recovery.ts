@@ -6,15 +6,16 @@
  * Every ask(a) issues a real comparison key for "x <= a", decapsulates the
  * trial's ciphertext with it and reports whether the result equals the
  * encapsulated value. The oracle never reads x to answer; only the checker
- * reads it, after the student's program has returned.
+ * reads it, after the student's program has returned. The words the student
+ * sees are kept in python/fixtures/messages.json, which the Python kit reads too.
  */
 import {
   createBudgetedGame,
-  readBytes,
   type KitJudgement,
   type StudentGame,
   type WireValue,
 } from 'crypto-lab-hidden-bit/experiments';
+import words from '../../python/fixtures/messages.json';
 import { gtEq } from '../crypto/group';
 import { secureRandom, type RandomSource } from '../crypto/rand';
 import { decrypt, encrypt, keygen, setup } from '../crypto/wee17';
@@ -53,10 +54,10 @@ function uniformValue(rng: RandomSource): number {
 
 function parseThreshold(raw: unknown): number {
   if (typeof raw !== 'number' || !Number.isInteger(raw)) {
-    throw new TypeError('oracle.ask(a) needs an integer threshold a.');
+    throw new TypeError(words.errors.ask_type);
   }
   if (raw < 1 || raw > CHALLENGE_VALUES) {
-    throw new RangeError(`oracle.ask(a): a must be from 1 through ${CHALLENGE_VALUES}.`);
+    throw new RangeError(words.errors.ask_range);
   }
   return raw;
 }
@@ -75,8 +76,8 @@ export function buildThresholdInstance(rng: RandomSource = secureRandom, fixedHi
       values_min: 1,
       values_max: CHALLENGE_VALUES,
       query_limit: CHALLENGE_BUDGET,
-      question: 'ask(a) returns True exactly when the hidden value x satisfies x <= a',
-      result_encoding: 'one byte holding the recovered value',
+      question: words.info.question,
+      result_encoding: words.info.result_encoding,
     },
     ask(raw: unknown): boolean {
       const threshold = parseThreshold(raw);
@@ -108,8 +109,24 @@ export function evaluateRecovery(value: number, hidden: number, issued: readonly
   return { inRange, exact, consistent, won: inRange && exact && consistent };
 }
 
-export function createThresholdChallenge(rng: RandomSource = secureRandom): StudentGame<Uint8Array> {
-  const instance = buildThresholdInstance(rng);
+/** The sentence for the first condition that failed, or the win sentence. */
+export function explainRecovery(result: ThresholdEvaluation, used: number): string {
+  if (result.won) return words.details.won.replace('{used}', String(used));
+  if (!result.inRange) return words.details.range;
+  if (!result.consistent) return words.details.contradiction;
+  return words.details.unfinished;
+}
+
+/** One byte, copied. Any other type or length ends the game as an error. */
+export function parseRecoveryAnswer(raw: unknown): Uint8Array {
+  if (!(raw instanceof Uint8Array)) throw new TypeError(words.errors.answer_type);
+  if (raw.length !== 1) throw new TypeError(words.errors.answer_length.replace('{count}', String(raw.length)));
+  return raw.slice();
+}
+
+/** One fresh game. Tests may fix the hidden value; the page never does. */
+export function createThresholdChallenge(rng: RandomSource = secureRandom, fixedHidden?: number): StudentGame<Uint8Array> {
+  const instance = buildThresholdInstance(rng, fixedHidden);
   return createBudgetedGame<Uint8Array>({
     budget: CHALLENGE_BUDGET,
     publicLimit: CHALLENGE_INFO_LIMIT,
@@ -118,7 +135,7 @@ export function createThresholdChallenge(rng: RandomSource = secureRandom): Stud
         counted: false,
         run(argument: unknown): WireValue {
           const none = argument === null || argument === undefined || (Array.isArray(argument) && argument.length === 0);
-          if (!none) throw new TypeError('Call oracle.info() with no argument.');
+          if (!none) throw new TypeError(words.errors.info_argument);
           return instance.info as unknown as WireValue;
         },
       },
@@ -127,23 +144,15 @@ export function createThresholdChallenge(rng: RandomSource = secureRandom): Stud
         run: (argument: unknown) => instance.ask(argument),
       },
     },
-    parseResult(raw: unknown): Uint8Array {
-      if (!(raw instanceof Uint8Array)) throw new TypeError('recover(oracle) must return bytes holding one value.');
-      return readBytes(raw, 'recover(oracle) result', { exact: 1 });
-    },
+    parseResult: parseRecoveryAnswer,
     judge(answer): KitJudgement {
       const value = answer[0]!;
-      const { inRange, exact, consistent, won } = evaluateRecovery(value, instance.hidden, instance.issued);
+      const result = evaluateRecovery(value, instance.hidden, instance.issued);
+      const { inRange, exact, consistent, won } = result;
       return {
         won,
-        title: won ? 'Hidden value recovered' : 'Recovery rejected',
-        detail: won
-          ? `The returned value equals the encrypted one and agrees with all ${instance.issued.length} token answers.`
-          : !inRange
-            ? `The returned byte must be a value from 1 through ${CHALLENGE_VALUES}.`
-            : !exact
-              ? 'The returned value is not the encrypted one.'
-              : 'The returned value contradicts at least one token answer the oracle gave.',
+        title: won ? words.titles.won : words.titles.lost,
+        detail: explainRecovery(result, instance.issued.length),
         record: {
           values: CHALLENGE_VALUES,
           tokens_used: instance.issued.length,

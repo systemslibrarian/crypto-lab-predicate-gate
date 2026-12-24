@@ -1,0 +1,32 @@
+{
+  "source": "The words of the threshold-recovery game. src/challenge/threshold-recovery.ts (the page) and python/oracle.py (the kit) both read them from this file, so the page and the kit say the same thing. The three texts marked shared_ are written by the shared runner on the page (crypto-lab-hidden-bit game-kit.ts); the kit repeats them, and a unit test checks them against the page.",
+  "exercise": "predicate-gate-threshold-recovery",
+  "info_limit": 1,
+  "info": {
+    "values_min": 1,
+    "values_max": 32,
+    "query_limit": 5,
+    "question": "ask(a) returns True exactly when the hidden value x satisfies x <= a",
+    "result_encoding": "one byte holding the recovered value"
+  },
+  "errors": {
+    "info_argument": "Call oracle.info() with no argument.",
+    "ask_type": "oracle.ask(a) needs one whole number a, for example oracle.ask(10).",
+    "ask_range": "oracle.ask(a): a must be from 1 through 32.",
+    "answer_type": "recover(oracle) must return bytes holding one value, for example bytes([7]).",
+    "answer_length": "recover(oracle) must return exactly 1 byte, for example bytes([7]), but it returned {count} bytes.",
+    "shared_info_limit": "This game allows at most 1 calls to its public helper oracles.",
+    "shared_over_budget": "Over budget: this game allows 5 oracle calls, and your program made call number {count} (oracle.ask). The game ends as an error, never a win.",
+    "shared_ended": "This game has ended. Start a fresh game."
+  },
+  "titles": {
+    "won": "Hidden value recovered",
+    "lost": "Not recovered"
+  },
+  "details": {
+    "won": "Your byte is the hidden value x. Your program used {used} of its 5 asks.",
+    "range": "Your byte must hold a value from 1 through 32.",
+    "contradiction": "Your byte is not the hidden value x: it does not fit an answer that oracle.ask gave you.",
+    "unfinished": "Your byte fits every answer you got, but it is not the hidden value x. More than one value was still possible."
+  }
+}

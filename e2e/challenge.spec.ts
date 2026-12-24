@@ -9,6 +9,20 @@ const NEGATIVE = `def recover(oracle) -> bytes:
     return bytes([0])
 `;
 
+const WORDS = JSON.parse(readFileSync(new URL('../python/fixtures/messages.json', import.meta.url), 'utf8')) as {
+  errors: Record<string, string>;
+  details: Record<string, string>;
+};
+// The worked attack without its idea: five questions fixed in advance. They split the
+// 32 values into six groups, so this wins 6 times in 32 on average.
+const FIXED_QUESTIONS = `def recover(oracle) -> bytes:
+    lo = 1
+    for a in (5, 10, 16, 21, 26):
+        if not oracle.ask(a):
+            lo = a + 1
+    return bytes([lo])
+`;
+
 async function runBatch(page: Page, source: string, trials: number): Promise<number> {
   await page.locator('#student-code').fill(source);
   await page.locator('#student-trials').fill(String(trials));
@@ -65,6 +79,38 @@ test.describe('Python Predicate Gate threshold-recovery Challenge', () => {
     await page.locator('#student-run').click();
     await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 240_000 });
     await expect(page.locator('#student-state')).toContainText('must return bytes');
+  });
+
+  test('five questions fixed in advance do not win every game', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./#challenge');
+    // Binomial(20, 6/32): 16 or more wins happen with probability below 10^-8.
+    expect(await runBatch(page, FIXED_QUESTIONS, 20)).toBeLessThan(16);
+  });
+
+  test('misuse ends the batch with the words the student sees, and the starter prints its answer', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./#challenge');
+    await expect(page.locator('#student-card')).toContainText('How many different results can five yes/no answers have?');
+    await page.locator('#student-step').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 240_000 });
+    await expect(page.locator('#student-output')).toContainText('Is x <= 10?');
+    const recover = (body: string): string => `def recover(oracle) -> bytes:\n${body.split('\n').map((line) => `    ${line}\n`).join('')}`;
+    const cases: [string, string][] = [
+      [recover('oracle.ask(0)\nreturn bytes([1])'), WORDS.errors.ask_range!],
+      [recover('oracle.ask(True)\nreturn bytes([1])'), WORDS.errors.ask_type!],
+      [recover('for a in range(1, 7):\n    oracle.ask(a)\nreturn bytes([1])'), WORDS.errors.shared_over_budget!.replace('{count}', '6')],
+      [recover('try:\n    oracle.ask(0)\nexcept Exception:\n    pass\nreturn bytes([1])'), WORDS.errors.ask_range!],
+      [recover('return bytes([1, 2])'), WORDS.errors.answer_length!.replace('{count}', '2')],
+      [recover('return bytes([oracle._hidden])'), "The oracle has no method '_hidden'"],
+    ];
+    for (const [source, words] of cases) {
+      await page.locator('#student-code').fill(source);
+      await page.locator('#student-run').click();
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 240_000 });
+      await expect(page.locator('#student-state')).toContainText(words);
+      await expect(page.locator('#student-wins')).toHaveText('0');
+    }
   });
 
   test('Challenge and Further reading have zero axe violations', async ({ page }) => {
