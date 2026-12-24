@@ -55,7 +55,8 @@ export interface HveRecordOptions {
   /**
    * DELIBERATELY BROKEN when true: every per-position randomiser r_i is set
    * to 1. KSW08's encoding multiplies position i by a fresh random r_i so
-   * that mismatches at different positions cannot cancel. Without it,
+   * that mismatches at different positions cancel only with negligible
+   * probability. Without it,
    * a = (1, 3) and x = (2, 2) give (1-2) + (3-2) = 0, a false match.
    */
   readonly noRandomisers?: boolean;

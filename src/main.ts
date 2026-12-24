@@ -252,8 +252,8 @@ function runServer(): void {
         )
         .join('') +
       `</tbody></table></div>` +
-      `<p>The middle column is what ciphertext-policy or key-policy ABE ships beside its ciphertext so that a key knows ` +
-      `what to try; it is written out here for comparison, not computed. In this scheme the same tags appear nowhere in the ciphertext object: its only fields are ` +
+      `<p>The middle column is what key-policy ABE ships beside its ciphertext so that a key knows ` +
+      `what to try (ciphertext-policy ABE ships the access policy there instead); it is written out here for comparison, not computed. In this scheme the same tags appear nowhere in the ciphertext object: its only fields are ` +
       `<code>c0</code>, <code>c</code> and the dimension <code>n</code>, and both records produce the same number of group elements. ` +
       `The routing key answered one yes-or-no question per record: A is in department 7, B is not. The scheme is designed so that ` +
       `this answer is all the key reveals; Wee 2017 §5.1 sketches the proof under k-Lin, which is SXDH when k = 1. What the page shows is the structure: equal shapes and ` +
@@ -500,7 +500,7 @@ function runCompiler(): void {
     const leak = realRun(y, andRecord(f1, f2), compilerCache);
     footnote =
       `<details class="disclose"><summary>KSW08 footnote 2: what happens if the weight ρ leaks</summary>` +
-      `<p>The key multiplies the first difference by a random weight ρ = <code>${esc(signed(rho))}</code>. Anyone who learns ρ can ` +
+      `<p>The key multiplies the first difference by a random weight ρ = <code>${esc(signed(rho))}</code>. Anyone who learns ρ, and in this lab every holder of the key can read it, can ` +
       `pick the record (I₁ + 1, I₂ − ρ), which is not (I₁, I₂), yet satisfies the polynomial.</p>` +
       verdict('and-footnote', leak.matched ? 'alarm' : 'ok', leak.matched ? 'That non-matching record opened with this key' : 'The leaked-weight record did not open') +
       `<p>The paper notes this does not matter in the selective security model, where the adversary commits to its records first. ` +
@@ -537,8 +537,8 @@ function renderRandomisers(): string {
     'randomisers',
     'EXHIBIT 4',
     'Break the randomisers',
-    'The wildcard encoding multiplies each position by a fresh random number r_i, so that a mismatch at one position can never ' +
-      'cancel a mismatch at another. Turn the randomisers off and try the default: pattern (1, 3) against record (2, 2). ' +
+    'The wildcard encoding multiplies each position by a fresh random number r_i, so that mismatches at different positions ' +
+      'cancel only with negligible probability. Turn the randomisers off and try the default: pattern (1, 3) against record (2, 2). ' +
       'The two differences are −1 and +1.',
     `<div class="controls">` +
       intField('br-a0', 'Pattern position 1', 1) +

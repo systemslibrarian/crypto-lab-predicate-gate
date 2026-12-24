@@ -61,6 +61,6 @@
     "doi": "10.1007/978-3-642-25385-0_2",
     "catalogId": "EP2011-0410",
     "checkedUtc": "2026-12-17",
-    "note": "What this is not: A lattice-based inner-product predicate scheme, the post-quantum route this pairing-based lab does not take."
+    "note": "What this is not: A lattice-based inner-product predicate scheme, the post-quantum route this pairing-based lab does not take. It is proved only weakly attribute-hiding, in the selective model: the attributes stay hidden from keys that do not match."
   }
 ]

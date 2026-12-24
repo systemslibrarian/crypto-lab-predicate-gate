@@ -70,3 +70,22 @@ Wee's scheme encapsulates a `G_T` element. The lab derives an AES-256-GCM key fr
 HKDF-SHA-256 and uses the GCM tag as the match test on the page. That wrapper is this lab's
 choice; no theorem in the cited papers covers it, and there is no CCA claim. The honesty panel
 says so.
+
+## 7. Four sentences corrected against the other cited papers (2026-12-24)
+
+The remaining four papers behind the exhibits were read against the page, in the ePrint copies of the
+Master Catalog.
+
+- *Boneh, Sahai and Waters* (`EP2010-0543`, §3.1): in ciphertext-policy ABE the ciphertext carries the
+  access policy and the key holds the attributes. Exhibit 1 said that both kinds ship the attributes
+  beside the ciphertext; it now says that of key-policy ABE only.
+- *Katz, Sahai and Waters* (`EP2007-0404`, §5.2): with the randomisers a false match still has a negligible
+  chance. Exhibit 4 said mismatches can "never" cancel; it now gives the condition.
+- *The same paper* (§5.4, footnote 2): the page and README spoke of the AND weight as something that may leak.
+  The key in this lab carries it in the clear, and both now say so.
+- *Agrawal, Freeman and Vaikuntanathan* (`EP2011-0410`, §2.1 and Theorem 4.2): the scheme is proved weakly
+  attribute-hiding in the selective model. The Further reading note now says so.
+
+Nothing else that these papers bear on needed a change: the five encodings (KSW08 §5.1–5.5), the definitions
+that scope the Challenge (Boneh, Sahai and Waters, Definition 1), and the argument that a public-key token
+cannot hide its question (Shen, Shi and Waters, `EP2008-0536`, §1).

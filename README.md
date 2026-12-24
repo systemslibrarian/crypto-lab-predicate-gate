@@ -10,7 +10,7 @@ test: is `⟨z, y⟩` zero?
 
 An interactive, browser-only lab for **inner-product predicate encryption**, the attribute-hiding
 cousin of attribute-based encryption. In ABE ([Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/))
-a ciphertext carries its attributes in the clear so that keys know what to try. Here the
+a ciphertext carries its attributes, or its access policy, in the clear so that keys know what to try. Here the
 attributes are a vector `z` folded into the ciphertext, a key carries a vector `y`, and decryption
 succeeds exactly when `⟨z, y⟩ = 0`.
 
@@ -113,8 +113,8 @@ encrypted value, probe a token, measure costs, and run your own Python attack in
   of their choosing and watch which ones a token opens (Exhibit 5).
 - **The zero key vector.** It matches every record. KeyGen refuses it, and an all-wildcard pattern,
   which compiles to it, is refused too.
-- **Leaked AND weights.** The AND encoding is safe in the selective model the paper uses; a holder
-  who learns the random weight can build a non-matching record that passes (Exhibit 3).
+- **Leaked AND weights.** The AND encoding is safe in the selective model the paper uses; a key
+  holder can read the random weight from the key and build a non-matching record that passes (Exhibit 3).
 - **Treating a GCM tag failure as an error.** Here it is the expected "no match", not a fault.
 
 ## Real-World Usage
@@ -155,7 +155,7 @@ The research papers and specifications behind this lab: where each construction 
 - **One bit at a time — key testing by encryption.** Dan Boneh, Ananth Raghunathan and Gil Segev, “Function-Private Identity-Based Encryption: Hiding the Function in Functional Encryption,” Lecture Notes in Computer Science, 2013, pp. 461–478. [doi:10.1007/978-3-642-40084-1_26](https://doi.org/10.1007/978-3-642-40084-1_26). Shows that a decryption key always gives something away about its identity, because anyone can test whether it decrypts ciphertexts encrypted for identities of their choosing, so key privacy can only be asked for when the key’s question is hard to guess; Exhibit 5’s token probe runs this test on a comparison token whose threshold has only 16 possible values.
 - **One bit at a time, Challenge.** Dan Boneh, Amit Sahai and Brent Waters, “Functional Encryption: Definitions and Challenges,” Lecture Notes in Computer Science, 2011, pp. 253–273. [doi:10.1007/978-3-642-19571-6_16](https://doi.org/10.1007/978-3-642-19571-6_16). One bit at a time: The definitions make the released function the measure of what is authorised, which is why collected answers are disclosure rather than a break. Challenge: The definitions scope the result: recovering the value from authorised answers is the functionality working, not a security failure.
 - **One bit at a time, Challenge — reconstruction from range answers.** Georgios Kellaris, George Kollios, Kobbi Nissim and Adam O’Neill, “Generic Attacks on Secure Outsourced Databases,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 1329–1340. [doi:10.1145/2976749.2978386](https://doi.org/10.1145/2976749.2978386). Shows that a server which sees only which encrypted records each range query matches, as a gateway holding range tokens does, can reconstruct every record’s value without knowing the queries, after about N⁴ queries from a known distribution over N possible values; Exhibit 5 and the Challenge need only ⌈log₂ N⌉ answers because the asker chooses each threshold.
-- **What this is not.** Shweta Agrawal, David Mandell Freeman and Vinod Vaikuntanathan, “Functional Encryption for Inner Product Predicates from Learning with Errors,” Lecture Notes in Computer Science, 2011, pp. 21–40. [doi:10.1007/978-3-642-25385-0_2](https://doi.org/10.1007/978-3-642-25385-0_2). What this is not: A lattice-based inner-product predicate scheme, the post-quantum route this pairing-based lab does not take.
+- **What this is not.** Shweta Agrawal, David Mandell Freeman and Vinod Vaikuntanathan, “Functional Encryption for Inner Product Predicates from Learning with Errors,” Lecture Notes in Computer Science, 2011, pp. 21–40. [doi:10.1007/978-3-642-25385-0_2](https://doi.org/10.1007/978-3-642-25385-0_2). What this is not: A lattice-based inner-product predicate scheme, the post-quantum route this pairing-based lab does not take. It is proved only weakly attribute-hiding, in the selective model: the attributes stay hidden from keys that do not match.
 
 <!-- END GENERATED FURTHER READING -->
 
