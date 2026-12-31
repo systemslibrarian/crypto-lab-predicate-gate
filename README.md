@@ -142,6 +142,10 @@ npm run test:python
 cd python && python3 run_game.py solutions/binary_search.py
 ```
 
+## Curve status · Dec 2026
+
+Reviewed **31 December 2026**. **OFFICIAL ACTION:** on 30 December 2026, ODNI, ONCD, NSA, CISA and NIST put **pairing-based cryptography** in the group to mitigate immediately, as part of the move to post-quantum cryptography. This lab computes pairings on BLS12-381, so that group includes it. The statement does not name BLS12-381, and it publishes no attack, cost, or security level. [Joint statement](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography) · [dated notice and sources](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md)
+
 ## Further Reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
